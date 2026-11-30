@@ -163,7 +163,7 @@
     },
     {
       "path": "tests/structure/ai-work-capture.test.js",
-      "registered": 37,
+      "registered": 54,
       "runs": [
         {
           "driver": "tests/structure/test-ai-work-capture.sh"
