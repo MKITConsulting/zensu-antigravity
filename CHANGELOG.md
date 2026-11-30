@@ -5,6 +5,16 @@ follows [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [0.7.9] - 2026-11-30
+
+### Added
+
+- **ai-work**: Print one fixed message per capture failure (#44)
+
+### Fixed
+
+- **implement**: Pick the doc type by scope, check for an open revision (#43)
+
 ## [0.7.8] - 2026-11-20
 
 ### Fixed
