@@ -74,7 +74,7 @@ test('native entry points preserve goal flags and render checkpoint outcomes', (
   const script = `const Module=require('node:module'),original=Module._load;
     Module._load=function(name,parent,isMain){
       if(name==='../lib/runtime-hook-session-v1.js') return {resolveHookSession:()=>({projectRoot:'/fixture'})};
-      if(name==='../lib/ai-work-capture-v1.js') return {run:(action,options)=>({status:process.env.TEST_CAPTURE_STATUS,action,feature:options.feature,revision:options['feature-revision'],maintenance:options['maintenance-reason']})};
+      if(name==='../lib/ai-work-capture-v1.js') return {notice:(r)=>r.status==='skipped_missing_feature'?'Zensu AI work capture paused [skipped_missing_feature]: stub':null,describe:()=>({message:'Zensu AI work capture incomplete [invalid_request]: stub'}),rememberFailure:()=>{},lastFailure:()=>null,run:(action,options)=>({status:process.env.TEST_CAPTURE_STATUS,action,feature:options.feature,revision:options['feature-revision'],maintenance:options['maintenance-reason']})};
       return original.call(this,name,parent,isMain);
     };
     const target=process.argv[1]; process.argv=[process.execPath,target,...process.argv.slice(2)]; Module._load(target,null,true);`;
@@ -91,7 +91,7 @@ test('native entry points preserve goal flags and render checkpoint outcomes', (
   const skipped = call(['checkpoint-hook'], 'not_started');
   assert.equal(skipped.status, 0); assert.equal(skipped.stdout, '');
   const paused = call(['checkpoint-hook'], 'skipped_missing_feature');
-  assert.equal(paused.status, 0); assert.match(paused.stdout, /skipped_missing_feature/); assert.match(paused.stdout, /not acceptance/);
+  assert.equal(paused.status, 0); assert.equal(paused.stdout, 'Zensu AI work capture paused [skipped_missing_feature]: stub\n');
 });
 test('helper receipts preserve their lifetime when the issuance clock advances', t => {
   const data = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'agy-capture-clock-')));
